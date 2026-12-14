@@ -1,5 +1,21 @@
 [
   {
+    "categoria": "Maquiagem",
+    "foto": "mascara-sky-high.jpg",
+    "link": "https://meli.la/2bwzouL",
+    "nome": "Máscara Maybelline Sky High Lavável 7,2ml",
+    "postado_em": "2026-12-14",
+    "preco": "R$ 68,30 no Pix"
+  },
+  {
+    "categoria": "Cabelo",
+    "foto": "progressiva-fashion-gold.jpg",
+    "link": "https://meli.la/21WpEsN",
+    "nome": "Escova Progressiva Fashion Gold 150g",
+    "postado_em": "2026-12-14",
+    "preco": "R$ 94,90 no Pix"
+  },
+  {
     "categoria": "Cabelo",
     "foto": "mascara-elseve-bond-repair.jpg",
     "link": "https://meli.la/1jKzkiP",
