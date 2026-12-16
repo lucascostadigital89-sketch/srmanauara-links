@@ -6,64 +6,31 @@
 <title>srmanauara.store — Achadinhos de beleza</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #fff5f8;
-    color: #3a2430;
-    min-height: 100vh;
-    padding: 28px 16px 40px;
-  }
-  .wrap { max-width: 480px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 24px; }
-  header h1 { font-size: 26px; color: #c2185b; letter-spacing: .2px; }
-  header p { margin-top: 6px; font-size: 15px; color: #7a5a68; line-height: 1.45; }
-  .card {
-    display: block;
-    background: #ffffff;
-    border: 1px solid #f6d7e2;
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 16px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 2px 10px rgba(194, 24, 91, .06);
-  }
-  .card:active { background: #fff0f5; }
-  .card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    background: #fde7f0;
-  }
-  .body { padding: 14px 16px 16px; }
-  .cat {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .8px;
-    color: #c2185b;
-    background: #fde7f0;
-    border-radius: 999px;
-    padding: 3px 10px;
-    margin-bottom: 8px;
-  }
-  .name { font-size: 17px; font-weight: 600; line-height: 1.35; }
-  .price { font-size: 16px; font-weight: 700; color: #c2185b; margin-top: 4px; }
-  .btn {
-    display: block;
-    text-align: center;
-    background: #ee4d2d;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 700;
-    border-radius: 12px;
-    padding: 13px;
-    margin-top: 12px;
-  }
-  footer { text-align: center; margin-top: 22px; font-size: 14px; color: #7a5a68; line-height: 1.5; }
-  footer a { color: #c2185b; font-weight: 600; text-decoration: none; }
+  :root { --accent: #e91e63; --accent-dark: #ad1457; --soft: #fde7f0; --bg: #fff5f8; --ink: #33262c; --muted: #7d6871; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; padding: 22px 12px 36px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 14px; }
+  header h1 { font-size: 27px; color: var(--accent-dark); letter-spacing: .2px; }
+  header p { margin-top: 6px; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 10px; }
+  .search { width: 100%; font-size: 16px; padding: 13px 16px; border: 1.5px solid var(--soft); border-radius: 999px; background: #fff; color: var(--ink); outline: none; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .search:focus { border-color: var(--accent); }
+  .count { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  @media (min-width: 920px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--soft); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .card:active { background: var(--soft); }
+  .card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--soft); }
+  .body { padding: 10px 11px 12px; display: flex; flex-direction: column; flex: 1; }
+  .cat { align-self: flex-start; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--accent-dark); background: var(--soft); border-radius: 999px; padding: 2px 8px; margin-bottom: 6px; }
+  .name { font-size: 14px; font-weight: 600; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .price { font-size: 16px; font-weight: 800; color: var(--accent-dark); margin-top: 6px; }
+  .btn { display: block; text-align: center; background: #ee4d2d; color: #fff; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 10px 4px; white-space: nowrap; margin-top: auto; }
+  .btn-wrap { padding-top: 10px; margin-top: auto; }
+  .empty { display: none; text-align: center; color: var(--muted); font-size: 15px; padding: 34px 10px; }
+  footer { text-align: center; margin-top: 24px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  footer a { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -72,173 +39,187 @@
     <h1>srmanauara.store</h1>
     <p>Achadinhos de beleza da Shopee e Mercado Livre 💅<br>Comenta <strong>EU QUERO</strong> no Instagram que eu te mando o link, ou compra direto por aqui 👇</p>
   </header>
-
-
-
-  <a class="card" href="https://meli.la/2m1qd9M">
-    <img src="cabine-led-uv.jpg" alt="Cabine LED UV para Esmalte em Gel">
-    <div class="body">
-      <span class="cat">Unhas</span>
-      <div class="name">Cabine LED UV para Esmalte em Gel com Sensor Automático</div>
-      <div class="price">R$ 69,66</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://meli.la/1iGDrLM">
-    <img src="kit-lola-ghee.jpg" alt="Kit Cronograma Capilar Lola Be(m)dita Ghee">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Kit Cronograma Capilar Lola Be(m)dita Ghee — Nutrição, Hidratação e Reconstrução</div>
-      <div class="price">R$ 59,90</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://meli.la/1RYVirm">
-    <img src="cacheador-britania.jpg" alt="Cacheador Britânia 25mm Cerâmico BECE01">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Cacheador Britânia 25mm Cerâmico BECE01</div>
-      <div class="price">R$ 62,90</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://meli.la/12FXWMa">
-    <img src="base-mari-maria.jpg" alt="Base e Corretivo Matte Velvet Skin Mari Maria Bege Médio">
-    <div class="body">
-      <span class="cat">Maquiagem</span>
-      <div class="name">Base e Corretivo Matte Velvet Skin Mari Maria — Bege Médio</div>
-      <div class="price">R$ 54,83</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://meli.la/2bwzouL">
-    <img src="mascara-sky-high.jpg" alt="Máscara Maybelline Sky High Lavável 7,2ml">
-    <div class="body">
-      <span class="cat">Maquiagem</span>
-      <div class="name">Máscara Maybelline Sky High Lavável 7,2ml</div>
-      <div class="price">R$ 68,30 no Pix</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://meli.la/21WpEsN">
-    <img src="progressiva-fashion-gold.jpg" alt="Escova Progressiva Fashion Gold 150g">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Escova Progressiva Fashion Gold 150g</div>
-      <div class="price">R$ 94,90 no Pix</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://meli.la/1jKzkiP">
-    <img src="mascara-elseve-bond-repair.jpg" alt="Máscara Elseve Bond Repair 200g">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Máscara Elseve Bond Repair 200g</div>
-      <div class="price">R$ 79,90</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/80ExZx9N6B">
-    <img src="kit-batons-cakaila.jpg" alt="Kit 10 Batons Líquidos Matte CAKAILA">
-    <div class="body">
-      <span class="cat">Maquiagem</span>
-      <div class="name">Kit 10 Batons Líquidos Matte CAKAILA</div>
-      <div class="price">R$ 45,23</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://meli.la/1Wchn1Y">
-    <img src="kit-seruns-principia.jpg" alt="Kit 2 Séruns Principia Mandélico + Hialurônicos">
-    <div class="body">
-      <span class="cat">Skincare</span>
-      <div class="name">Kit 2 Séruns Principia Mandélico + Hialurônicos</div>
-      <div class="price">R$ 110,39</div>
-      <span class="btn">Comprar no Mercado Livre</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/8AYM2VaoR0">
-    <img src="kit-oleos-salon-line.jpg" alt="Kit 3 Óleos de Tratamento Salon Line">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Kit 3 Óleos de Tratamento Salon Line</div>
-      <div class="price">R$ 46,20</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/9KkJLQICHX">
-    <img src="lixadeira-porquinho.jpg" alt="Lixadeira Motor Porquinho">
-    <div class="body">
-      <span class="cat">Unhas</span>
-      <div class="name">Lixadeira Motor Porquinho</div>
-      <div class="price">R$ 79,99</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/AKcqItmFL8">
-    <img src="esmaltes-gel.jpg" alt="Kit 12 Esmaltes em Gel">
-    <div class="body">
-      <span class="cat">Unhas</span>
-      <div class="name">Kit 12 Esmaltes em Gel</div>
-      <div class="price">R$ 64,59</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/5qAPJXEcwO">
-    <img src="chapinha-taiff.jpg" alt="Chapinha Taiff Cerâmica 180°C Bivolt">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Chapinha Taiff Cerâmica 180°C Bivolt</div>
-      <div class="price">R$ 94,91 no Pix</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/3B9cKxNYiV">
-    <img src="escova-bella01.jpg" alt="Escova Secadora Britânia BELLA01 4 em 1">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Escova Secadora Britânia BELLA01 4 em 1</div>
-      <div class="price">R$ 89,90</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/4B29VX6qlI">
-    <img src="pinceis-macrilan.jpg" alt="Kit 12 Pincéis Macrilan">
-    <div class="body">
-      <span class="cat">Maquiagem</span>
-      <div class="name">Kit 12 Pincéis Macrilan</div>
-      <div class="price">R$ 53,90</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
-  <a class="card" href="https://s.shopee.com.br/AAJLTpoKAo">
-    <img src="escova-5em1.jpg" alt="Kit Escova Secadora 5 em 1">
-    <div class="body">
-      <span class="cat">Cabelo</span>
-      <div class="name">Kit Escova Secadora 5 em 1</div>
-      <div class="price">R$ 95,00 no Pix</div>
-      <span class="btn">Comprar na Shopee</span>
-    </div>
-  </a>
-
+  <div class="toolbar">
+    <input class="search" id="busca" type="search" placeholder="🔎 Buscar produto... ex.: cronograma, cabine, potes" aria-label="Buscar produto">
+    <div class="count" id="count"></div>
+  </div>
+  <main class="grid">
+    <a class="card" href="https://meli.la/2m1qd9M">
+      <img src="cabine-led-uv.jpg" alt="Cabine LED UV para Esmalte em Gel" loading="lazy">
+      <div class="body">
+        <span class="cat">Unhas</span>
+        <div class="name">Cabine LED UV para Esmalte em Gel com Sensor Automático</div>
+        <div class="price">R$ 69,66</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1iGDrLM">
+      <img src="kit-lola-ghee.jpg" alt="Kit Cronograma Capilar Lola Be(m)dita Ghee" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Kit Cronograma Capilar Lola Be(m)dita Ghee — Nutrição, Hidratação e Reconstrução</div>
+        <div class="price">R$ 59,90</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1RYVirm">
+      <img src="cacheador-britania.jpg" alt="Cacheador Britânia 25mm Cerâmico BECE01" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Cacheador Britânia 25mm Cerâmico BECE01</div>
+        <div class="price">R$ 62,90</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/12FXWMa">
+      <img src="base-mari-maria.jpg" alt="Base e Corretivo Matte Velvet Skin Mari Maria Bege Médio" loading="lazy">
+      <div class="body">
+        <span class="cat">Maquiagem</span>
+        <div class="name">Base e Corretivo Matte Velvet Skin Mari Maria — Bege Médio</div>
+        <div class="price">R$ 54,83</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2bwzouL">
+      <img src="mascara-sky-high.jpg" alt="Máscara Maybelline Sky High Lavável 7,2ml" loading="lazy">
+      <div class="body">
+        <span class="cat">Maquiagem</span>
+        <div class="name">Máscara Maybelline Sky High Lavável 7,2ml</div>
+        <div class="price">R$ 68,30 no Pix</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/21WpEsN">
+      <img src="progressiva-fashion-gold.jpg" alt="Escova Progressiva Fashion Gold 150g" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Escova Progressiva Fashion Gold 150g</div>
+        <div class="price">R$ 94,90 no Pix</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1jKzkiP">
+      <img src="mascara-elseve-bond-repair.jpg" alt="Máscara Elseve Bond Repair 200g" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Máscara Elseve Bond Repair 200g</div>
+        <div class="price">R$ 79,90</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/80ExZx9N6B">
+      <img src="kit-batons-cakaila.jpg" alt="Kit 10 Batons Líquidos Matte CAKAILA" loading="lazy">
+      <div class="body">
+        <span class="cat">Maquiagem</span>
+        <div class="name">Kit 10 Batons Líquidos Matte CAKAILA</div>
+        <div class="price">R$ 45,23</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1Wchn1Y">
+      <img src="kit-seruns-principia.jpg" alt="Kit 2 Séruns Principia Mandélico + Hialurônicos" loading="lazy">
+      <div class="body">
+        <span class="cat">Skincare</span>
+        <div class="name">Kit 2 Séruns Principia Mandélico + Hialurônicos</div>
+        <div class="price">R$ 110,39</div>
+        <div class="btn-wrap"><span class="btn">Comprar no Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8AYM2VaoR0">
+      <img src="kit-oleos-salon-line.jpg" alt="Kit 3 Óleos de Tratamento Salon Line" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Kit 3 Óleos de Tratamento Salon Line</div>
+        <div class="price">R$ 46,20</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9KkJLQICHX">
+      <img src="lixadeira-porquinho.jpg" alt="Lixadeira Motor Porquinho" loading="lazy">
+      <div class="body">
+        <span class="cat">Unhas</span>
+        <div class="name">Lixadeira Motor Porquinho</div>
+        <div class="price">R$ 79,99</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AKcqItmFL8">
+      <img src="esmaltes-gel.jpg" alt="Kit 12 Esmaltes em Gel" loading="lazy">
+      <div class="body">
+        <span class="cat">Unhas</span>
+        <div class="name">Kit 12 Esmaltes em Gel</div>
+        <div class="price">R$ 64,59</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/5qAPJXEcwO">
+      <img src="chapinha-taiff.jpg" alt="Chapinha Taiff Cerâmica 180°C Bivolt" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Chapinha Taiff Cerâmica 180°C Bivolt</div>
+        <div class="price">R$ 94,91 no Pix</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/3B9cKxNYiV">
+      <img src="escova-bella01.jpg" alt="Escova Secadora Britânia BELLA01 4 em 1" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Escova Secadora Britânia BELLA01 4 em 1</div>
+        <div class="price">R$ 89,90</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/4B29VX6qlI">
+      <img src="pinceis-macrilan.jpg" alt="Kit 12 Pincéis Macrilan" loading="lazy">
+      <div class="body">
+        <span class="cat">Maquiagem</span>
+        <div class="name">Kit 12 Pincéis Macrilan</div>
+        <div class="price">R$ 53,90</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AAJLTpoKAo">
+      <img src="escova-5em1.jpg" alt="Kit Escova Secadora 5 em 1" loading="lazy">
+      <div class="body">
+        <span class="cat">Cabelo</span>
+        <div class="name">Kit Escova Secadora 5 em 1</div>
+        <div class="price">R$ 95,00 no Pix</div>
+        <div class="btn-wrap"><span class="btn">Comprar na Shopee</span></div>
+      </div>
+    </a>
+  </main>
+  <div class="empty" id="empty">Nenhum produto com esse nome por aqui 😕<br>Apaga a busca para ver todos.</div>
   <footer>
     Siga a gente no Instagram:<br>
     <a href="https://www.instagram.com/srmanauara.store/">@srmanauara.store</a>
   </footer>
 </div>
+
+<script>
+(function () {
+  var input = document.getElementById('busca');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var total = cards.length;
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  cards.forEach(function (c) { c.dataset.search = norm(c.textContent); });
+  function update() {
+    var q = norm(input.value.trim());
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = !q || c.dataset.search.indexOf(q) !== -1;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    count.textContent = q ? shown + ' de ' + total + ' produtos' : total + ' produtos';
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  input.addEventListener('input', update);
+  update();
+})();
+</script>
+
 </body>
 </html>
