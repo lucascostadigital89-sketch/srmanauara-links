@@ -1,6 +1,22 @@
 [
   {
     "categoria": "Cabelo",
+    "foto": "escova-massageadora-capilar.jpg",
+    "link": "https://meli.la/2s8oJJk",
+    "nome": "Escova Massageadora Capilar 4 em 1 com LED, USB Bivolt Recarregável",
+    "postado_em": "2026-12-17",
+    "preco": "R$ 69,90"
+  },
+  {
+    "categoria": "Unhas",
+    "foto": "cabine-led-uv.jpg",
+    "link": "https://meli.la/2m1qd9M",
+    "nome": "Cabine LED UV para Esmalte em Gel com Sensor Automático",
+    "postado_em": "2026-12-16",
+    "preco": "R$ 69,66"
+  },
+  {
+    "categoria": "Cabelo",
     "foto": "kit-lola-ghee.jpg",
     "link": "https://meli.la/1iGDrLM",
     "nome": "Kit Cronograma Capilar Lola Be(m)dita Ghee — Nutrição, Hidratação e Reconstrução",
